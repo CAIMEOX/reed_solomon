@@ -1,0 +1,9 @@
+{
+  "name": "CAIMEOX/reed_solomon",
+  "version": "0.1.0",
+  "readme": "README.md",
+  "repository": "https://github.com/CAIMEOX/reed_solomon",
+  "license": "Apache-2.0",
+  "keywords": ["encoding", "error-correction", "reed-solomon"],
+  "description": "Reed Solomon error correction implementation in Moonbit"
+}
