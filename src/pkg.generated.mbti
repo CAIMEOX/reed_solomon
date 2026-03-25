@@ -1,0 +1,85 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "CAIMEOX/reed_solomon/src"
+
+// Values
+pub const FIELD_SYMBOL_MAX : Int = 31
+
+pub const POLYNOMIAL_MAX_LENGTH : Int = 31
+
+pub let _EXP_TABLE : FixedArray[Int]
+
+pub let _LOG_TABLE : FixedArray[Int]
+
+pub fn correct(ArrayView[Int], Int, Array[Int]?) -> Result[Buffer, CorrectionError]
+
+pub fn correct_err_count(ArrayView[Int], Int, Array[Int]?) -> Result[(Buffer, Int), CorrectionError]
+
+pub fn encode(ArrayView[Int], Int) -> Result[Buffer, UsageError]
+
+pub fn gf_add(Int, Int) -> Int
+
+pub fn gf_div(Int, Int) -> Int
+
+pub fn gf_inverse(Int) -> Int
+
+pub fn gf_mul(Int, Int) -> Int
+
+pub fn gf_pow(Int, Int) -> Int
+
+pub fn gf_sub(Int, Int) -> Int
+
+pub fn invalid_ecc() -> UsageError
+
+pub fn is_corrupted(ArrayView[Int], Int) -> Result[Bool, UsageError]
+
+pub fn poly_add(ArrayView[Int], ArrayView[Int]) -> Array[Int]
+
+pub fn poly_div(ArrayView[Int], ArrayView[Int]) -> (Array[Int], Array[Int])
+
+pub fn poly_eval(ArrayView[Int], Int) -> Int
+
+pub fn poly_mul(ArrayView[Int], ArrayView[Int]) -> Array[Int]
+
+pub fn poly_reverse(ArrayView[Int]) -> Array[Int]
+
+pub fn poly_scale(ArrayView[Int], Int) -> Array[Int]
+
+pub fn poly_scale_assign(Array[Int], Int) -> Unit
+
+pub fn poly_trim_leading_zeros(ArrayView[Int]) -> Array[Int]
+
+// Errors
+
+// Types and methods
+pub struct Buffer {
+  poly : Array[Int]
+  data_len : Int
+} derive(Eq, Show, ToJson)
+
+pub enum CorrectionError {
+  TooManyErrors
+  Usage(UsageError)
+} derive(Eq, Show)
+
+pub struct Decoder {
+  ecc_len : Int
+} derive(Eq, Show, ToJson)
+
+pub struct Encoder {
+  generator : Array[Int]
+  generator_logs : Array[Int]
+} derive(Eq, Show, ToJson)
+
+pub enum UsageError {
+  InvalidEcc
+  InvalidDataLen
+  InvalidMessageLenForEcc
+  InvalidCombinedLen
+  InvalidSymbol
+  InvalidErasePos
+} derive(Eq, Show)
+
+// Type aliases
+
+// Traits
+

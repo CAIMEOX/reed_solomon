@@ -81,13 +81,13 @@ fn Decoder::correct_errata(
       if j != i {
         err_loc_prime_tmp.push(gf_sub(1, gf_mul(_Xi_inv, x[j])))
       }
-    } else {
+    } nobreak {
       ()
     }
     let mut err_loc_prime = 1
     for k = 0; k < err_loc_prime_tmp.length(); k = k + 1 {
       err_loc_prime = gf_mul(err_loc_prime, err_loc_prime_tmp[k])
-    } else {
+    } nobreak {
       ()
     }
     let mut y = poly_eval(err_eval_rev[:], _Xi_inv)
@@ -137,7 +137,7 @@ fn Decoder::find_error_locator(
     for j = 1; j < err_loc_len; j = j + 1 {
       let index = err_loc_len - j - 1
       delta = delta ^ gf_mul(err_loc[index], synd[_K - j])
-    } else {
+    } nobreak {
       ()
     }
     old_loc.push(0)

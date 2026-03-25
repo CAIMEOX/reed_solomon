@@ -65,4 +65,3 @@ pub fn encode(
   }
   Encoder::new(ecc_len).encode(data)
 }
-
